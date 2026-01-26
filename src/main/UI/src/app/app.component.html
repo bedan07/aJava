@@ -1,5 +1,4 @@
 
-
 <header id="intro" style="display: block;">
   <article class="fullheight" style="height: 568px;">
     <div class="hgroup">
@@ -20,10 +19,15 @@
   </div>
 </header>
 <main id="wrapper">
+  <div class="container-fluid" style="text-align: center; color: white; background-color: #333; padding: 10px;">
+    <span *ngFor="let msg of welcomeMessages">
+      {{msg}} &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
   <div class="scene" id="welcome">
     <article class="content">
 
- 
+
 
       <div class="row">
         <div class=""col-12>
@@ -58,7 +62,7 @@
               </div>
               </form>
 
-        
+
         </div>
       </div>
 
@@ -75,7 +79,10 @@
                 </td>
                 <td>
                   <strong>Room #: {{room.roomNumber}}</strong><br/>
-                  <strong>Price: ${{room.price}}</strong>
+                  <br>
+                  <strong>Price:</strong> ${{room.price}} USD<br>
+                  <strong>Price:</strong> C${{room.price}} CAD<br>
+                  <strong>Price:</strong> €{{room.price}} EUR
                 </td>
                 <td>
                   <button type="submit" class="btn btn-primary" (click)="reserveRoom(room.id)">Reserve</button>
