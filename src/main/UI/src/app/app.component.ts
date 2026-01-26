@@ -24,19 +24,25 @@ export class AppComponent implements OnInit {
   currentCheckInVal!: string;
   currentCheckOutVal!: string;
 
-  // Added: Variable to hold the welcome messages
+  // Welcome Message Variables
   welcomeMessages: string[] = [];
 
+  // Time Zone Variable (Added !)
+  timeMessage$!: Observable<string>;
+
   ngOnInit() {
-    // 1. Added: Fetch the welcome message from Java Backend
+    // 1. Fetch the welcome message
     this.httpClient.get<string[]>(this.baseURL + '/welcome').subscribe(
       data => {
         this.welcomeMessages = data;
         console.log('Welcome messages loaded:', data);
       }
-    );
+    ); // <--- This closing parenthesis was in the wrong spot in your code
 
-    // 2. Existing Room Search Logic
+    // 2. Fetch the time (Now sitting safely outside)
+    this.timeMessage$ = this.httpClient.get(this.baseURL + '/time', {responseType: 'text'});
+
+    // 3. Existing Room Search Logic
     this.roomsearch = new FormGroup({
       checkin: new FormControl(' '),
       checkout: new FormControl(' ')
@@ -106,7 +112,6 @@ export class ReserveRoomRequest {
     this.checkout = checkout;
   }
 }
-
 /*
 var ROOMS: Room[]=[
   {
